@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NewsLIT - Your Daily News Source</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+    <!-- ========================================
+         NAVIGATION BAR
+         ======================================== -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <!-- Logo -->
+                <a href="#home" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <span class="logo-text">EletroHUB</span>
+                </a>
+
+                <!-- Navigation Menu -->
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#categories" class="nav-link">Categories</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                    <li><a href="#review" class="nav-link">Review</a></li>
+                </ul>
+
+                <!-- Right Side -->
+                <div class="nav-right">
+                    <!-- Search Box -->
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Search news...">
+                        <button id="searchBtn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+
+                    <!-- Dark Mode Toggle -->
+                    <button class="dark-toggle" id="darkToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+
+                    <!-- Mobile Menu Button -->
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <div class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-header">
+            <a href="#home" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <span class="logo-text">EletroHUB</span>
+            </a>
+            <button class="mobile-nav-close" id="mobileNavClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <ul class="mobile-nav-links">
+            <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="#categories"><i class="fas fa-th-large"></i> Categories</a></li>
+            <li><a href="#about"><i class="fas fa-info-circle"></i> About</a></li>
+            <li><a href="#contact"><i class="fas fa-envelope"></i> Contact</a></li>
+            <li><a href="#review" class="nav-link">Review</a></li>
+        </ul>
+    </div>
+    <!-- ========================================
+         PAGE 1: HOME PAGE
+         ======================================== -->
+    <div id="home" class="page active">
+        <!-- Hero Slider -->
+        <section class="hero" id="home">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h1>Discover the Latest Fashion Trends</h1>
+                        <p>Shop our curated collection of premium clothing, accessories, and more. Free shipping on
+                            orders over $50.</p>
+                        <div class="hero-buttons">
+                            <a href="#products" class="btn">Shop Now</a>
+                            <a href="#about" class="btn btn-outline">Learn More</a>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <img src="https://images.unsplash.com/photo-1496171367470-9ed9a91ea931?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+                            alt="Fashion Model">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Latest News Section -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Latest product</h2>
+                    <a href="#categories" class="view-all">
+                        View All <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="news-grid" id="latestNewsGrid">
+                    <!-- News cards loaded by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Categories -->
+        <section class="section" style="background: var(--card-bg);">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Browse by Category</h2>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 20px;">
+                    <a href="#news-list" class="category-card" data-category="sports" style="padding: 25px;">
+                        <div class="category-icon badge-sports" style="width: 70px; height: 70px; font-size: 28px;">
+                            <i class="fas fa-futbol"></i>
+                        </div>
+                        <h3 style="font-size: 18px; margin-top: 15px;">Sports</h3>
+                    </a>
+                    <a href="#news-list" class="category-card" data-category="technology" style="padding: 25px;">
+                        <div class="category-icon badge-technology" style="width: 70px; height: 70px; font-size: 28px;">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                        <h3 style="font-size: 18px; margin-top: 15px;">Technology</h3>
+                    </a>
+                    <a href="#news-list" class="category-card" data-category="politics" style="padding: 25px;">
+                        <div class="category-icon badge-politics" style="width: 70px; height: 70px; font-size: 28px;">
+                            <i class="fas fa-landmark"></i>
+                        </div>
+                        <h3 style="font-size: 18px; margin-top: 15px;">Politics</h3>
+                    </a>
+                    <a href="#news-list" class="category-card" data-category="education" style="padding: 25px;">
+                        <div class="category-icon badge-education" style="width: 70px; height: 70px; font-size: 28px;">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3 style="font-size: 18px; margin-top: 15px;">Education</h3>
+                    </a>
+                    <a href="#news-list" class="category-card" data-category="entertainment" style="padding: 25px;">
+                        <div class="category-icon badge-entertainment"
+                            style="width: 70px; height: 70px; font-size: 28px;">
+                            <i class="fas fa-film"></i>
+                        </div>
+                        <h3 style="font-size: 18px; margin-top: 15px;">Entertainment</h3>
+                    </a>
+                    <a href="#news-list" class="category-card" data-category="health" style="padding: 25px;">
+                        <div class="category-icon badge-health" style="width: 70px; height: 70px; font-size: 28px;">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <h3 style="font-size: 18px; margin-top: 15px;">Health</h3>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ========================================
+         PAGE 2: CATEGORIES PAGE
+         ======================================== -->
+    <div id="categories" class="page">
+        <div class="page-header">
+            <h1><i class="fas fa-th-large"></i> products Categories</h1>
+            <p>Explore stories from topics that matter to you</p>
+            <div class="breadcrumb">
+                <a href="#home">Home</a>
+                <span>/</span>
+                <span>Categories</span>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="categories-grid">
+                <a href="#news-list" class="category-card" data-category="sports">
+                    <div class="category-icon badge-sports">
+
+                    </div>
+                    <h3>Mobile</h3>
+                    <p>Live scores, match updates, and athlete stories</p>
+                    <span class="category-count">12 Products</span>
+                </a>
+
+                <a href="#news-list" class="category-card" data-category="technology">
+                    <div class="category-icon badge-technology">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <h3>Laptops</h3>
+                    <p>Innovation, gadgets, and digital transformation</p>
+                    <span class="category-count">15 Products</span>
+                </a>
+
+                <a href="#news-list" class="category-card" data-category="politics">
+                    <div class="category-icon badge-politics">
+                        <i class="fas fa-landmark"></i>
+                    </div>
+                    <h3>TV</h3>
+                    <p>Policy analysis and government updates</p>
+                    <span class="category-count">8 Products</span>
+                </a>
+
+                <a href="#news-list" class="category-card" data-category="education">
+                    <div class="category-icon badge-education">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Air conditioner</h3>
+                    <p>Academic news and learning resources</p>
+                    <span class="category-count">10 Products</span>
+                </a>
+
+                <a href="#news-list" class="category-card" data-category="entertainment">
+                    <div class="category-icon badge-entertainment">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <h3>Refrigerator</h3>
+                    <p>Movies, music, and celebrity news</p>
+                    <span class="category-count">14 Products</span>
+                </a>
+
+                <a href="#news-list" class="category-card" data-category="health">
+                    <div class="category-icon badge-health">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>Health</h3>
+                    <p>Medical breakthroughs and wellness tips</p>
+                    <span class="category-count">9 Products</span>
+                </a>
+                <a href="#news-list" class="category-card" data-category="health">
+                    <div class="category-icon badge-health">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>Iron</h3>
+                    <p>Medical breakthroughs and wellness tips</p>
+                    <span class="category-count">9 Products</span>
+                </a>
+
+                <a href="#news-list" class="category-card" data-category="health">
+                    <div class="category-icon badge-health">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>Light</h3>
+                    <p>Medical breakthroughs and wellness tips</p>
+                    <span class="category-count">9 Products</span>
+                </a>
+
+                <a href="#news-list" class="category-card" data-category="health">
+                    <div class="category-icon badge-health">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>Gen</h3>
+                    <p>Medical breakthroughs and wellness tips</p>
+                    <span class="category-count">9 Products</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================
+         PAGE 3: NEWS LIST PAGE
+         ======================================== -->
+    <div id="news-list" class="page">
+        <div class="page-header" id="newsListHeader">
+            <h1><i class="fas fa-newspaper"></i> <span id="categoryTitleText">All News</span></h1>
+            <p>Browse all articles in this category</p>
+            <div class="breadcrumb">
+                <a href="#home">Home</a>
+                <span>/</span>
+                <a href="#categories">Categories</a>
+                <span>/</span>
+                <span id="breadcrumbCategory">All</span>
+            </div>
+        </div>
+
+        <div class="container section">
+            <a href="#categories" class="back-link">
+                <i class="fas fa-arrow-left"></i> Back to Categories
+            </a>
+
+            <div class="filter-bar">
+                <h2><i class="fas fa-filter"></i> <span id="filterTitle">Filtered News</span></h2>
+                <span class="article-count" id="articleCountBadge">0 Articles</span>
+            </div>
+
+            <div class="news-grid" id="newsListGrid">
+                <!-- Filtered news loaded by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================
+         PAGE 4: NEWS DETAIL PAGE
+         ======================================== -->
+    <div id="news-detail" class="page">
+        <div class="article-wrapper" id="articleWrapper">
+            <!-- Article content loaded by JavaScript -->
+        </div>
+    </div>
+
+    <!-- ========================================
+         PAGE 5: ABOUT PAGE
+         ======================================== -->
+    <div id="about" class="page">
+        <div class="page-header">
+            <h1><i class="fas fa-info-circle"></i> About EletroHUB</h1>
+            <p>Your trusted source for news since 2026</p>
+            <div class="breadcrumb">
+                <a href="#home">Home</a>
+                <span>/</span>
+                <span>About</span>
+            </div>
+        </div>
+
+        <!-- Mission Section -->
+        <section class="section">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-text">
+                        <h2>Our Mission: Delivering Truth in Every Story</h2>
+                        <p>Electro Hub is a modern electronic project platform designed to showcase innovative
+                            electronic products, components, and smart solutions. Our goal is to make electronics
+                            simple, affordable, and accessible for students, hobbyists, and professionals.</p>
+                        <p>We provide a wide range of electronic items such as sensors, microcontrollers, development
+                            boards, electronic kits, tools, and accessories. Electro Hub also focuses on practical
+                            learning by supporting DIY projects, experiments, and real-world applications.</p>
+                        <p>Our platform helps users explore new technologies, understand electronic concepts, and build
+                            creative projects with confidence. With a user-friendly interface, clear product details,
+                            and reliable support, Electro Hub bridges the gap between ideas and implementation.</p>
+                        <a href="#contact" class="btn" style="margin-top: 20px;">
+                            Get in Touch <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    <div class="about-image">
+                        <img src="https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYWQwYjZjNTIwLTRlOTQtMTFlZi05ZmFhLWFiNzg5M2FlZWVhYy5qcGc="
+                            alt="NewsHub Team">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats-bar">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <h3>5M+</h3>
+                        <p>Monthly Readers</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>50+</h3>
+                        <p>Expert Journalists</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>24/7</h3>
+                        <p>News Coverage</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>100+</h3>
+                        <p>Countries Reached</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section class="team-section">
+            <div class="container">
+                <h2>Meet Our Editorial Team</h2>
+                <div class="team-grid">
+                    <div class="team-card">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200"
+                            alt="John Anderson">
+                        <h4>Amarjit Panda</h4>
+                        <p class="role">Editor-in-Chief</p>
+                        <p>25 years of journalism experience leading our newsroom with integrity.</p>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                    <div class="team-card">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200"
+                            alt="Dr. Sarah Chen">
+                        <h4>Sourav Roul</h4>
+                        <p class="role">Technology Editor</p>
+                        <p>PhD in Computer Science, covering Silicon Valley and tech innovations.</p>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                    <div class="team-card">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200"
+                            alt="Marcus Williams">
+                        <h4>Anshuman Mohapatra</h4>
+                        <p class="role">Sports Correspondent</p>
+                        <p>Former athlete turned award-winning sports journalist.</p>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                    <div class="team-card">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200"
+                            alt="Emily Thompson">
+                        <h4>Biswa Bhusan Acharya</h4>
+                        <p class="role">Political Analyst</p>
+                        <p>Expert on international relations and government policy.</p>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ========================================
+         PAGE 6: CONTACT PAGE
+         ======================================== -->
+    <div id="contact" class="page">
+        <div class="page-header">
+            <h1><i class="fas fa-envelope"></i> Contact Us</h1>
+            <p>Have a news tip or feedback? We'd love to hear from you</p>
+            <div class="breadcrumb">
+                <a href="#home">Home</a>
+                <span>/</span>
+                <span>Contact</span>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Contact Form -->
+                <div class="contact-form">
+                    <h2>Send Us a Message</h2>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="nameInput">Full Name *</label>
+                            <input type="text" id="nameInput" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="emailInput">Email Address *</label>
+                            <input type="email" id="emailInput" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subjectSelect">Subject *</label>
+                            <select id="subjectSelect" required>
+                                <option value="">Select a topic</option>
+                                <option value="news-tip">News Tip</option>
+                                <option value="feedback">Feedback</option>
+                                <option value="advertising">Advertising</option>
+                                <option value="partnership">Partnership</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="messageInput">Message *</label>
+                            <textarea id="messageInput" placeholder="Write your message here..." required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            Send Message <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                    <div class="success-msg" id="successMsg">
+                        <i class="fas fa-check-circle"></i> Thank you! Your message has been sent successfully.
+                    </div>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="contact-info">
+                    <h2>Get In Touch</h2>
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h4>Our Office</h4>
+                            <p>Acharya Vihar<br>Near Overhead Watertank, 751002</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4>Email Us</h4>
+                            <p>contact@newsLIT.com<br>press@newslit.com</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div>
+                            <h4>Call Us</h4>
+                            <p>+91 65664 96843<br>Mon-Fri, 9AM-6PM IST</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>
+                            <h4>Working Hours</h4>
+                            <p>Monday - Friday: 9AM - 6PM<br>Saturday: 10AM - 4PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================
+         PAGE 7: SEARCH RESULTS PAGE
+         ======================================== -->
+    <div id="search-results" class="page">
+        <div class="page-header">
+            <h1><i class="fas fa-search"></i> Search Results</h1>
+            <p id="searchResultsText">Showing results for your search</p>
+            <div class="breadcrumb">
+                <a href="#home">Home</a>
+                <span>/</span>
+                <span>Search</span>
+            </div>
+        </div>
+
+        <div class="container section">
+            <a href="#home" class="back-link">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+
+            <div class="search-header">
+                <i class="fas fa-search"></i>
+                <h2>Results for: <span id="searchQueryDisplay"></span></h2>
+            </div>
+
+            <div class="news-grid" id="searchResultsGrid">
+                <!-- Search results loaded by JavaScript -->
+            </div>
+
+            <div class="no-results" id="noResultsBox" style="display: none;">
+                <i class="fas fa-search"></i>
+                <h3>No Results Found</h3>
+                <p>Try different keywords or browse our categories</p>
+                <a href="#categories" class="btn" style="margin-top: 15px;">
+                    Browse Categories <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================
+         PAGE 8: TRENDING PAGE
+         ======================================== -->
+    <div id="trending" class="page">
+        <div class="page-header" style="background: linear-gradient(135deg, #f97316, #ea580c);">
+            <h1><i class="fas fa-fire"></i> Trending Now</h1>
+            <p>The hottest stories our readers are engaging with</p>
+            <div class="breadcrumb">
+                <a href="#home">Home</a>
+                <span>/</span>
+                <span>Trending</span>
+            </div>
+        </div>
+
+        <div class="container section">
+            <!-- Trending Tags -->
+            <div class="trending-tags">
+                <span class="trending-tag active">#ClimateAction</span>
+                <span class="trending-tag">#AIRevolution</span>
+                <span class="trending-tag">#WorldCup2024</span>
+                <span class="trending-tag">#SpaceExploration</span>
+                <span class="trending-tag">#HealthTech</span>
+                <span class="trending-tag">#EdReform</span>
+            </div>
+
+            <!-- Featured Story -->
+            <div class="featured-story">
+                <div class="featured-image">
+                    <img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=900" alt="Climate Summit">
+                </div>
+                <div class="featured-content">
+                    <span class="featured-badge">
+                        <i class="fas fa-fire"></i> #1 Trending
+                    </span>
+                    <h2>Historic Climate Agreement Reached at Global Summit</h2>
+                    <p>World leaders have committed to unprecedented measures to combat climate change, setting
+                        ambitious targets for carbon neutrality by 2050. The agreement marks a turning point in global
+                        environmental policy.</p>
+                    <a href="#news-detail" class="btn" data-article="2">
+                        Read Full Story <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- More Trending -->
+            <div class="section-header" style="margin-top: 50px;">
+                <h2 class="section-title">More Trending Stories</h2>
+            </div>
+            <div class="news-grid" id="trendingGrid">
+                <!-- Trending news loaded by JavaScript -->
+            </div>
+
+            <!-- Expandable Highlights -->
+            <div class="section-header" style="margin-top: 60px;">
+                <h2 class="section-title">Quick Highlights</h2>
+            </div>
+            <p style="color: var(--text-secondary); margin-bottom: 25px;">Click on any headline to expand and read more
+            </p>
+
+            <div id="highlightsContainer">
+                <!-- Highlights loaded by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================
+         FOOTER
+         ======================================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- About -->
+                <div class="footer-about">
+                    <a href="#home" class="logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <span class="logo-text">EletroHUB</span>
+                    </a>
+                    <p>Your trusted source for breaking news, in-depth analysis, and comprehensive coverage of events
+                        shaping our world.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#categories">Categories</a></li>
+                        <li><a href="#trending">Trending</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Categories -->
+                <div class="footer-links">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="#news-list" class="category-link" data-category="sports">Sports</a></li>
+                        <li><a href="#news-list" class="category-link" data-category="technology">Technology</a></li>
+                        <li><a href="#news-list" class="category-link" data-category="politics">Politics</a></li>
+                        <li><a href="#news-list" class="category-link" data-category="education">Education</a></li>
+                        <li><a href="#news-list" class="category-link" data-category="health">Health</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div class="footer-links">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Acharya Vihar, 751002</li>
+                        <li><i class="fas fa-envelope"></i> contact@newslit.com</li>
+                        <li><i class="fas fa-phone"></i> +91 35454 46466</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 LITSHOP. All rights reserved. Made by LITians <i class="fas fa-heart"
+                        style="color: var(--primary);"></i></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
